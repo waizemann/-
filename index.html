@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100c19">
+    <title>Pedacinhos de Mim — Para Thainá</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- ABERTURA -->
+    <main id="welcomeScreen" class="screen active">
+        <div class="welcome-content">
+            <span class="eyebrow">UMA PEQUENA SURPRESA</span>
+            <div class="welcome-symbol">✦</div>
+            <h1>Pedacinhos de <span>mim</span></h1>
+            <p class="welcome-description">
+                Preparei algumas coisinhas para você.<br>
+                Cada detalhe foi pensado com carinho.
+            </p>
+            <p class="welcome-name">Para você, Thainá.</p>
+            <button class="primary-button" onclick="startExperience()">
+                Descobrir minha surpresa <span>→</span>
+            </button>
+            <div class="welcome-footer">feito com carinho, especialmente para você</div>
+        </div>
+    </main>
+
+    <!-- MENU DOS JOGOS -->
+    <main id="menuScreen" class="screen">
+        <div class="page-container">
+            <header class="topbar">
+                <span class="brand">P<span>·</span>M</span>
+                <span class="topbar-label">UM PRESENTE PARA THAINÁ</span>
+            </header>
+
+            <section class="section-heading">
+                <span class="eyebrow">SEU PEQUENO UNIVERSO</span>
+                <h2>Por onde vamos <span>começar?</span></h2>
+                <p>Escolha um dos jogos. Tenho algumas mensagens escondidas em cada um deles.</p>
+            </section>
+
+            <div class="progress-area">
+                <div class="progress-info">
+                    <span>Sua jornada</span>
+                    <span id="progressText">0 de 4 jogos concluídos</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <section class="game-grid">
+                <button class="game-card" onclick="openGame('puzzle')">
+                    <div class="game-icon">🧩</div>
+                    <span class="game-number">JOGO 01</span>
+                    <h3>Pedacinhos de carinho</h3>
+                    <p>Encontre o lugar de cada peça e descubra minhas mensagens.</p>
+                    <span class="game-action">Jogar agora <span>→</span></span>
+                    <span class="completed-mark" id="done-puzzle">✓</span>
+                </button>
+
+                <button class="game-card" onclick="openGame('memory')">
+                    <div class="game-icon">✦</div>
+                    <span class="game-number">JOGO 02</span>
+                    <h3>Memórias combinadas</h3>
+                    <p>Encontre os pares escondidos e descubra palavras especiais.</p>
+                    <span class="game-action">Jogar agora <span>→</span></span>
+                    <span class="completed-mark" id="done-memory">✓</span>
+                </button>
+
+                <button class="game-card" onclick="openGame('drawing')">
+                    <div class="game-icon">🎨</div>
+                    <span class="game-number">JOGO 03</span>
+                    <h3>Um desenho para guardar</h3>
+                    <p>Use sua criatividade e desenhe alguma coisa para mim.</p>
+                    <span class="game-action">Jogar agora <span>→</span></span>
+                    <span class="completed-mark" id="done-drawing">✓</span>
+                </button>
+
+                <button class="game-card" onclick="openGame('notes')">
+                    <div class="game-icon">✉</div>
+                    <span class="game-number">JOGO 04</span>
+                    <h3>Caça aos bilhetinhos</h3>
+                    <p>Encontre os bilhetes escondidos e descubra o que escrevi.</p>
+                    <span class="game-action">Jogar agora <span>→</span></span>
+                    <span class="completed-mark" id="done-notes">✓</span>
+                </button>
+            </section>
+
+            <div class="final-unlock" id="finalUnlock">
+                <div>
+                    <span class="eyebrow">VOCÊ CONSEGUIU!</span>
+                    <h3>Tem mais uma surpresa esperando por você.</h3>
+                </div>
+                <button class="primary-button" onclick="showFinal()">
+                    Abrir minha surpresa →
+                </button>
+            </div>
+
+            <p class="menu-footer">Não existe pressa. Aproveite cada pedacinho. ♡</p>
+        </div>
+    </main>
+
+    <!-- JOGO 1: PUZZLE -->
+    <main id="puzzleScreen" class="screen game-screen">
+        <div class="game-container">
+            <button class="back-button" onclick="backToMenu()">← Voltar aos jogos</button>
+            <span class="eyebrow">JOGO 01 · PEDACINHOS DE CARINHO</span>
+            <h2>Um pedacinho de cada vez.</h2>
+            <p class="game-instruction">Arraste as peças até os espaços corretos ou toque primeiro na peça e depois no espaço.</p>
+
+            <div class="puzzle-layout">
+                <div class="puzzle-board" id="puzzleBoard"></div>
+                <div class="puzzle-side">
+                    <div class="mini-label">PEÇAS DISPONÍVEIS</div>
+                    <div class="puzzle-pieces" id="puzzlePieces"></div>
+                    <div class="puzzle-counter" id="puzzleCounter">0 / 8 peças</div>
+                </div>
+            </div>
+
+            <div class="message-box hidden" id="puzzleMessage">
+                <span class="message-star">✦</span>
+                <p id="puzzleMessageText"></p>
+            </div>
+
+            <div class="game-complete hidden" id="puzzleComplete">
+                <h3>Você encontrou todos os pedacinhos.</h3>
+                <p>Às vezes, as coisas mais bonitas são feitas de pequenos detalhes.</p>
+                <button class="primary-button" onclick="backToMenu()">Continuar →</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- JOGO 2: MEMÓRIA -->
+    <main id="memoryScreen" class="screen game-screen">
+        <div class="game-container">
+            <button class="back-button" onclick="backToMenu()">← Voltar aos jogos</button>
+            <span class="eyebrow">JOGO 02 · MEMÓRIAS COMBINADAS</span>
+            <h2>Será que você encontra todos?</h2>
+            <p class="game-instruction">Vire duas cartas por vez e encontre os pares. Cada combinação guarda uma palavra.</p>
+
+            <div class="memory-stats">
+                <span>Encontrados: <strong id="memoryPairs">0 / 6</strong></span>
+                <span>Tentativas: <strong id="memoryAttempts">0</strong></span>
+            </div>
+
+            <div class="memory-grid" id="memoryGrid"></div>
+
+            <div class="message-box hidden" id="memoryMessage">
+                <span class="message-star">✦</span>
+                <p id="memoryMessageText"></p>
+            </div>
+
+            <div class="game-complete hidden" id="memoryComplete">
+                <h3>Todos os pares encontrados!</h3>
+                <p>Algumas combinações simplesmente fazem sentido. Assim como a nossa.</p>
+                <button class="primary-button" onclick="backToMenu()">Continuar →</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- JOGO 3: DESENHO -->
+    <main id="drawingScreen" class="screen game-screen">
+        <div class="game-container">
+            <button class="back-button" onclick="backToMenu()">← Voltar aos jogos</button>
+            <span class="eyebrow">JOGO 03 · UM DESENHO PARA GUARDAR</span>
+            <h2>Agora é sua vez de criar.</h2>
+            <p class="game-instruction">Desenhe o que quiser. Pode ser uma flor, uma estrela, uma casinha ou qualquer coisa que vier à sua cabeça.</p>
+
+            <div class="drawing-tools">
+                <div class="color-options">
+                    <button class="color-dot selected" style="--dot:#b78aff" data-color="#b78aff" aria-label="Roxo"></button>
+                    <button class="color-dot" style="--dot:#ff8fb3" data-color="#ff8fb3" aria-label="Rosa"></button>
+                    <button class="color-dot" style="--dot:#ffffff" data-color="#ffffff" aria-label="Branco"></button>
+                    <button class="color-dot" style="--dot:#83d8c5" data-color="#83d8c5" aria-label="Verde"></button>
+                    <button class="color-dot" style="--dot:#f4cf83" data-color="#f4cf83" aria-label="Amarelo"></button>
+                </div>
+                <div class="brush-options">
+                    <label for="brushSize">Tamanho</label>
+                    <input type="range" id="brushSize" min="2" max="18" value="5">
+                    <button class="tool-button" id="eraserButton">Borracha</button>
+                    <button class="tool-button" id="clearCanvas">Limpar</button>
+                </div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="drawingCanvas"></canvas>
+            </div>
+
+            <div class="drawing-actions">
+                <button class="secondary-button" id="saveDrawing">Guardar desenho</button>
+                <button class="primary-button" id="finishDrawing">Terminei meu desenho →</button>
+            </div>
+
+            <div class="message-box hidden" id="drawingMessage">
+                <span class="message-star">✦</span>
+                <p>Não importa o que você desenhou. O que importa é que esse pedacinho também faz parte da nossa história. Obrigado por compartilhar sua criatividade comigo. ♡</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- JOGO 4: BILHETES -->
+    <main id="notesScreen" class="screen game-screen">
+        <div class="game-container">
+            <button class="back-button" onclick="backToMenu()">← Voltar aos jogos</button>
+            <span class="eyebrow">JOGO 04 · CAÇA AOS BILHETINHOS</span>
+            <h2>Existem palavras escondidas por aqui.</h2>
+            <p class="game-instruction">Encontre os cinco bilhetes espalhados pelo espaço. Cada um tem uma mensagem para você.</p>
+
+            <div class="notes-counter">
+                <span id="notesCounter">0 de 5 bilhetes encontrados</span>
+                <div class="notes-progress"><div id="notesProgress"></div></div>
+            </div>
+
+            <div class="notes-field" id="notesField">
+                <div class="note-hint">Procure com carinho...</div>
+            </div>
+
+            <div class="message-box hidden" id="notesMessage">
+                <span class="message-star">✦</span>
+                <p id="notesMessageText"></p>
+            </div>
+
+            <div class="game-complete hidden" id="notesComplete">
+                <h3>Você encontrou todos os bilhetes!</h3>
+                <p>Eu poderia escrever milhares de bilhetes, e ainda assim faltariam palavras.</p>
+                <button class="primary-button" onclick="backToMenu()">Continuar →</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- SURPRESA FINAL -->
+    <main id="finalScreen" class="screen">
+        <div class="final-container">
+            <span class="eyebrow">UM ÚLTIMO PEDACINHO</span>
+            <div class="final-star">✧</div>
+            <h1>Mesmo de longe,<br><span>perto de você.</span></h1>
+
+            <div class="distance-card">
+                <div class="distance-place">
+                    <span>📍</span>
+                    <strong>Corbélia</strong>
+                    <small>Onde estou</small>
+                </div>
+                <div class="distance-line"><span>✦</span></div>
+                <div class="distance-place">
+                    <span>♡</span>
+                    <strong>Curitiba</strong>
+                    <small>Onde você está</small>
+                </div>
+            </div>
+
+            <p class="distance-text">
+                Existe uma distância entre esses dois lugares, mas ela não muda o carinho que sinto por você. Um dia, espero que a gente possa transformar todas essas conversas em lembranças lado a lado.
+            </p>
+
+            <div class="poem-card">
+                <span class="eyebrow">UM POEMA PARA VOCÊ</span>
+                <h2>Entre tantos lugares</h2>
+                <p>
+                    Existem lugares que nunca visitei,<br>
+                    mas que passaram a importar.<br>
+                    Talvez porque, em algum deles,<br>
+                    existe alguém que me faz sorrir.<br><br>
+
+                    E mesmo quando a distância aparece,<br>
+                    há algo que ela não consegue levar:<br>
+                    as conversas, os pequenos momentos<br>
+                    e a vontade de um dia te encontrar.<br><br>
+
+                    Se o caminho ainda é longo,<br>
+                    que a gente tenha calma para percorrer.<br>
+                    Porque, entre tantos lugares do mundo,<br>
+                    meu pensamento sempre encontra você.
+                </p>
+                <span class="poem-signature">Com carinho, para você. ♡</span>
+            </div>
+
+            <button class="primary-button final-letter-button" onclick="openLetter()">
+                Ler minha cartinha <span>♡</span>
+            </button>
+            <button class="text-button" onclick="backToMenu()">Voltar aos jogos</button>
+        </div>
+    </main>
+
+    <!-- CARTA -->
+    <div class="modal-overlay hidden" id="letterModal">
+        <div class="letter-modal">
+            <button class="modal-close" onclick="closeLetter()">×</button>
+            <span class="eyebrow">UMA CARTA PARA THAINÁ</span>
+            <h2>Meu amor,</h2>
+            <div class="letter-content">
+                Eu queria que você soubesse o quanto é especial para mim. Mesmo com a distância entre Corbélia e Curitiba, você consegue fazer parte dos meus dias de um jeito que talvez nem imagine.
+
+                <br><br>
+
+                Gosto das nossas conversas, das nossas ligações, das brincadeiras e até daqueles momentos simples em que estamos apenas juntos, cada um do seu lado da tela.
+
+                <br><br>
+
+                Talvez eu não consiga explicar perfeitamente o que sinto, mas fiz esse pequeno presente para tentar demonstrar um pouco. Cada jogo, cada mensagem e cada detalhe foram pensados com carinho.
+
+                <br><br>
+
+                Espero que um dia a gente possa olhar para trás e lembrar de tudo isso com um sorriso, sabendo que valeu a pena esperar pelo momento de finalmente estarmos pertinho.
+
+                <br><br>
+
+                Obrigado por ser você e por fazer meus dias mais especiais.
+
+                <br><br>
+
+                <strong>Com todo meu carinho. ♡</strong>
+            </div>
+            <div class="letter-footer">Feito especialmente para você, Thainá.</div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
